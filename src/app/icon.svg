@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="6" fill="#120d08"/>
+  <rect x="4.5" y="4.5" width="23" height="23" rx="3" fill="#c8362b"/>
+  <rect x="4.5" y="4.5" width="23" height="23" rx="3" fill="none" stroke="#f3dd95" stroke-width="0.9" opacity="0.6"/>
+  <text x="16" y="17" font-family="Noto Serif SC, serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#f7efdc">红</text>
+</svg>

@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #120d08;
+  --lacquer: #c8362b;   /* vermilion — the Red Letter, the seal, the throne */
+  --gold: #c9a227;      /* imperial gilt — sovereignty, highlight */
+  --jade: #4f9c87;      /* celadon — learning, synthesis */
+  --azure: #5d9cbf;     /* porcelain blue — Europe, the sea */
+  --paper: #efe4cb;     /* aged xuan paper — text on ink */
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body {
+  background-color: #120d08;
+  background-image:
+    radial-gradient(ellipse 1300px 760px at 12% -12%, rgba(158, 27, 22, 0.30), transparent 60%),
+    radial-gradient(ellipse 1040px 600px at 92% 2%, rgba(201, 162, 39, 0.16), transparent 62%),
+    radial-gradient(ellipse 1140px 660px at 84% 98%, rgba(79, 156, 135, 0.10), transparent 60%),
+    radial-gradient(ellipse 1320px 740px at 22% 120%, rgba(200, 54, 43, 0.12), transparent 60%);
+  font-family: "EB Garamond", ui-serif, Georgia, serif;
+  letter-spacing: 0.004em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(200, 54, 43, 0.42); color: #fff3e6; }
+
+.display {
+  font-family: "Cormorant Garamond", ui-serif, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.zh {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+  color: var(--gold);
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+/* accent text treatments */
+.lacquer-text {
+  color: #e8807a;
+  text-shadow: 0 0 26px rgba(200, 54, 43, 0.55), 0 0 80px rgba(158, 27, 22, 0.3);
+}
+.gold-text {
+  color: #f3dd95;
+  text-shadow: 0 0 24px rgba(201, 162, 39, 0.55);
+}
+.jade-text {
+  color: #79bba8;
+  text-shadow: 0 0 22px rgba(79, 156, 135, 0.5);
+}
+.azure-text {
+  color: #8fc0d8;
+  text-shadow: 0 0 22px rgba(93, 156, 191, 0.5);
+}
+
+/* lacquered panel — gilt-edged, warm */
+.panel {
+  background: linear-gradient(158deg, rgba(40, 26, 16, 0.66), rgba(18, 13, 8, 0.93));
+  border: 1px solid rgba(201, 162, 39, 0.16);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.35s, box-shadow 0.35s, transform 0.35s;
+}
+.panel:hover {
+  border-color: rgba(201, 162, 39, 0.42);
+  box-shadow: 0 0 48px -18px rgba(201, 162, 39, 0.5);
+}
+.panel-lacquer {
+  background: linear-gradient(158deg, rgba(126, 22, 15, 0.40), rgba(18, 13, 8, 0.94));
+  border: 1px solid rgba(200, 54, 43, 0.28);
+}
+
+/* paper card — the vermilion document itself, on aged cream xuan paper */
+.paper-card {
+  background-color: #ecdfc2;
+  background-image:
+    radial-gradient(rgba(120, 90, 50, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 130% 100% at 50% -8%, #f7efdc, rgba(247, 239, 220, 0) 72%),
+    radial-gradient(ellipse 120% 120% at 50% 110%, #e0cfa9, rgba(224, 207, 169, 0) 60%);
+  background-size: 4px 4px, 100% 100%, 100% 100%;
+  color: #2a1a10;
+  border: 1px solid rgba(126, 22, 15, 0.22);
+  box-shadow: inset 0 0 60px rgba(180, 140, 80, 0.18), 0 28px 70px -34px rgba(0, 0, 0, 0.9);
+}
+.paper-grain { /* deprecated: grain now baked into .paper-card */ }
+
+/* divider — vermilion → gold → jade */
+.rule-imperial {
+  background: linear-gradient(90deg, transparent, rgba(200,54,43,0.75) 14%, rgba(201,162,39,0.6) 50%, rgba(79,156,135,0.5) 84%, transparent);
+}
+
+/* faint silk-weave / lattice backdrop */
+.lattice-bg {
+  background-image:
+    linear-gradient(rgba(201, 162, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 39, 0.045) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+/* a seal stamp ring */
+.seal-ring {
+  border: 2px solid rgba(200, 54, 43, 0.75);
+  color: #c8362b;
+  box-shadow: 0 0 0 1px rgba(200,54,43,0.3), inset 0 0 20px rgba(200,54,43,0.12);
+}
+
+/* animations */
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.42s ease both; }
+
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.flow { stroke-dasharray: 4 8; animation: flow 1.6s linear infinite; }
+
+@keyframes drift { 0% { transform: translateY(0); } 50% { transform: translateY(-9px); } 100% { transform: translateY(0); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+@keyframes breathe { 0%,100% { transform: scale(1); opacity: 0.82; } 50% { transform: scale(1.045); opacity: 1; } }
+.breathe { animation: breathe 6.5s ease-in-out infinite; transform-origin: center; }
+
+@keyframes spinslow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinslow 60s linear infinite; transform-origin: center; }
+
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #120d08; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #322516, #5a472e); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #9e1b16; }
+
+/* vertical writing for seal-like accents */
+.vertical-rl { writing-mode: vertical-rl; text-orientation: upright; }
